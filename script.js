@@ -10,7 +10,7 @@ const TARGET_EMAIL = "badesign.g@gmail.com";
  * Quando preenchida, ativa o envio automático com geração de anexos .DOCX e .PDF.
  * Quando vazia, o sistema utiliza o fallback FormSubmit AJAX.
  */
-const APPS_SCRIPT_URL = "";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzzLC3eueUZ_qiw74wA2J1n1-WKMmScjHC_jF7_5FtmLFyTLg_mB6spVGNac4SaipiokQ/exec";
 
 /** Número de WhatsApp comercial da BADESIGN no formato internacional (DDI + DDD + Número) */
 const WHATSAPP_NUMBER = "5531993436579";
@@ -1416,6 +1416,17 @@ document.getElementById("btnSubmitBriefing").addEventListener("click", async () 
 
       if (!res.ok) {
         throw new Error("Status HTTP não autorizado");
+      }
+
+      let result = { ok: true };
+      try {
+        result = await res.json();
+      } catch (parseErr) {
+        // Caso o navegador não leia o corpo por redirecionamento, segue como enviado
+      }
+
+      if (result && result.ok === false) {
+        throw new Error(result.error || "Falha no processamento do Apps Script");
       }
 
       statusBox.textContent = `Briefing enviado com sucesso para ${TARGET_EMAIL} e cópia em DOCX e PDF enviada para ${data.meta.clientEmail}.`;
