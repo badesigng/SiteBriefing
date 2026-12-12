@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Briefing de Projeto · BADESIGN</title>
+  <meta name="description" content="Sistema de briefing editorial da BADESIGN para projetos de Branding, Social Media, Videomaker e Edição de Vídeo, Design e Papelaria / Print Designs." />
+  
+  <!-- =======================================================================
+       BLOQUEIO DE INDEXAÇÃO, BUSCADORES E ROBÔS DE IA
+       Impede rastreamento por Google, Bing, crawlers de treinamento de IA
+       (GPTBot, CCBot, ClaudeBot, Google-Extended, Bytespider, etc.)
+       ======================================================================= -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, nocache" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="googlebot-news" content="noindex, nofollow" />
+  <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="GPTBot" content="noindex, nofollow" />
+  <meta name="ChatGPT-User" content="noindex, nofollow" />
+  <meta name="Google-Extended" content="noindex, nofollow" />
+  <meta name="CCBot" content="noindex, nofollow" />
+  <meta name="anthropic-ai" content="noindex, nofollow" />
+  <meta name="ClaudeBot" content="noindex, nofollow" />
+  <meta name="Bytespider" content="noindex, nofollow" />
+  <meta name="PerplexityBot" content="noindex, nofollow" />
+  <meta name="Amazonbot" content="noindex, nofollow" />
+
+  <link rel="icon" type="image/png" href="https://static.wixstatic.com/media/097acb_e967780785cc4b408747293214546796~mv2.png" />
+
+  <!-- Tipografia externa: Space Grotesk (fallback para Artific) e Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Folha de estilos separada -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- =======================================================================
+       CABEÇALHO MINIMALISTA E NAVEGAÇÃO DE PROGRESSO
+       ======================================================================= -->
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <div class="brand-lockup">
+        <!-- Símbolo geométrico vetorial B da BADESIGN (20x26px) -->
+        <svg class="brand-symbol" viewBox="0 0 80 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M6 4H46C65 4 72 16 72 28C72 39 65 47 55 50C67 53 74 62 74 75C74 90 63 100 44 100H6V4Z" fill="#6841c1"/>
+          <ellipse cx="33" cy="54" rx="14.5" ry="13" transform="rotate(-14 33 54)" stroke="#e5ece7" stroke-width="5"/>
+          <path d="M46 31L53 28L52 67H46V31Z" fill="#e5ece7"/>
+          <circle cx="49" cy="75" r="3.4" fill="#e5ece7"/>
+        </svg>
+        <span class="brand-wordmark">BADESIGN</span>
+      </div>
+
+      <div class="header-right">
+        <nav aria-label="Etapas do briefing">
+          <ul class="step-nav-list">
+            <li><button type="button" class="step-nav-btn is-active" data-jump="1">01. Projeto</button></li>
+            <li><button type="button" class="step-nav-btn" data-jump="2" disabled>02. Negócio</button></li>
+            <li><button type="button" class="step-nav-btn" data-jump="3" disabled>03. Detalhes</button></li>
+            <li><button type="button" class="step-nav-btn" data-jump="4" disabled>04. Revisão</button></li>
+          </ul>
+        </nav>
+        <div class="step-counter" aria-live="polite"><span id="headerStepNum">01</span> / 04</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       CONTEÚDO PRINCIPAL (FORMULÁRIO MULTI-ETAPAS)
+       ======================================================================= -->
+  <main class="main-wrap">
+    <div class="container">
+
+      <!-- Barra de alerta global para feedback de validação -->
+      <div id="alertBar" class="alert-bar no-print" hidden role="alert">
+        <span id="alertText"></span>
+        <button type="button" id="alertCloseBtn" class="alert-close">Fechar</button>
+      </div>
+
+      <form id="briefingForm" novalidate>
+        <!-- Campo honeypot oculto anti-spam para integração com FormSubmit -->
+        <input type="text" name="_honey" id="honeyField" style="display:none" tabindex="-1" autocomplete="off" />
+
+        <!-- =================================================================
+             ETAPA 01: SELEÇÃO MÚLTIPLA DE SERVIÇOS
+             ================================================================= -->
+        <section id="step1" class="no-print">
+          <div class="step-header">
+            <div class="step-index">Etapa 01 / 04</div>
+            <div>
+              <h1 class="step-title">Qual é o seu projeto?</h1>
+              <p class="step-lead">
+                Selecione uma ou mais frentes de acordo com a necessidade atual da sua marca. O formulário exibirá as perguntas correspondentes a todas as frentes marcadas.
+              </p>
+            </div>
+          </div>
+
+          <!-- Lista de frentes injetada dinamicamente via script.js -->
+          <div id="serviceList" class="service-list" role="group" aria-label="Frentes de projeto"></div>
+
+          <div id="selectionSummary" class="selection-bar">
+            Nenhuma frente selecionada.
+          </div>
+
+          <div class="step-actions">
+            <span></span>
+            <button type="button" id="btnToStep2" class="btn-primary" disabled>Avançar para o negócio</button>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             ETAPA 02: CONTEXTO DO NEGÓCIO E CONTATO
+             ================================================================= -->
+        <section id="step2" class="no-print" hidden>
+          <div class="step-header">
+            <div class="step-index">Etapa 02 / 04</div>
+            <div>
+              <h2 class="step-title">Contexto do negócio</h2>
+              <p class="step-lead">
+                Informações essenciais sobre sua empresa, posicionamento e critérios de decisão para embasar a nossa conversa.
+              </p>
+              <div class="editorial-note">
+                Escopo, peças e cronograma serão definidos juntos na reunião de alinhamento. Não informe senhas de acesso neste formulário.
+              </div>
+            </div>
+          </div>
+
+          <!-- Bloco 2.1: Dados de Contato -->
+          <div class="form-section-grid">
+            <div class="section-meta-label">01 · Contato</div>
+            <div class="fields-stack">
+              <div class="fields-grid-2">
+                <div class="field-group">
+                  <label class="field-label" for="clientName">Nome completo<span class="req">*</span></label>
+                  <input class="input-line" type="text" id="clientName" required placeholder="Seu nome" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="brandName">Nome da empresa ou marca<span class="req">*</span></label>
+                  <input class="input-line" type="text" id="brandName" required placeholder="Nome oficial da marca" />
+                </div>
+              </div>
+              <div class="fields-grid-2">
+                <div class="field-group">
+                  <label class="field-label" for="clientWhatsapp">WhatsApp<span class="req">*</span></label>
+                  <span class="field-hint">Somente números, com DDD. Ex.: 31999999999</span>
+                  <input class="input-line" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="13" autocomplete="tel" id="clientWhatsapp" required placeholder="31999999999" />
+                  <span class="field-error" id="clientWhatsappError" hidden></span>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="clientEmail">E-mail<span class="req">*</span></label>
+                  <input class="input-line" type="email" id="clientEmail" required placeholder="nome@empresa.com.br" />
+                  <span class="field-error" id="clientEmailError" hidden></span>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="brandLinks">Instagram ou site</label>
+                <input class="input-line" type="text" id="brandLinks" placeholder="@suamarca ou https://..." />
+              </div>
+            </div>
+          </div>
+
+          <!-- Bloco 2.2: Diagnóstico Estratégico -->
+          <div class="form-section-grid">
+            <div class="section-meta-label">02 · Diagnóstico</div>
+            <div class="fields-stack">
+              <div class="field-group">
+                <label class="field-label" for="whyNow">Por que agora?<span class="req">*</span></label>
+                <span class="field-hint">O que motivou buscar este projeto neste momento (mudança de fase, visual desalinhado, nova oferta, dificuldade de posicionamento).</span>
+                <textarea class="textarea-box" id="whyNow" required placeholder="Descreva o cenário atual"></textarea>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="flagship">Carro-chefe<span class="req">*</span></label>
+                <span class="field-hint">Principal produto ou serviço que gera faturamento hoje.</span>
+                <input class="input-line" type="text" id="flagship" required placeholder="Ex.: Consultoria empresarial, procedimento principal, linha de produtos..." />
+              </div>
+
+              <div class="fields-grid-2">
+                <div class="field-group">
+                  <span class="field-label">Modelo de atuação</span>
+                  <div id="optBusinessModel" class="options-grid"></div>
+                </div>
+                <div class="field-group">
+                  <span class="field-label">Posicionamento de preço</span>
+                  <div id="optPriceTier" class="options-grid"></div>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">Abrangência</span>
+                <div id="optReach" class="options-grid"></div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="salesProcess">Como e onde o cliente fecha a compra hoje?</label>
+                <input class="input-line" type="text" id="salesProcess" placeholder="Ex.: WhatsApp, reunião comercial, loja física, e-commerce, indicação..." />
+              </div>
+
+              <div class="fields-grid-2">
+                <div class="field-group">
+                  <label class="field-label" for="approvers">Quem participa da aprovação final do projeto?</label>
+                  <input class="input-line" type="text" id="approvers" placeholder="Ex.: Apenas eu, eu e sócio, diretoria..." />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="legalRules">Regras legais ou de conselho</label>
+                  <input class="input-line" type="text" id="legalRules" placeholder="Ex.: OAB, CRM, CRO, franquia ou nenhuma" />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="successCriteria">Critério de sucesso<span class="req">*</span></label>
+                <span class="field-hint">O que define, para você, que este projeto foi um acerto ao final do trabalho.</span>
+                <textarea class="textarea-box" id="successCriteria" required placeholder="Descreva o resultado esperado"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-actions">
+            <button type="button" class="btn-secondary" data-back="1">Voltar</button>
+            <button type="button" id="btnToStep3" class="btn-primary">Avançar para detalhes</button>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             ETAPA 03: DETALHES DINÂMICOS POR FRENTE SELECIONADA
+             ================================================================= -->
+        <section id="step3" class="no-print" hidden>
+          <div class="step-header">
+            <div class="step-index">Etapa 03 / 04</div>
+            <div>
+              <h2 class="step-title">Detalhes por frente</h2>
+              <p id="step3Lead" class="step-lead">
+                Responda às perguntas específicas de cada frente selecionada. Não é necessário definir quantidades, prazos ou lista de entregáveis.
+              </p>
+            </div>
+          </div>
+
+          <!-- Barra de atalhos rápida (visível quando há 2+ frentes) -->
+          <div id="quickNavBar" class="quick-nav-bar" hidden></div>
+          
+          <!-- Container dinâmico dos módulos das frentes -->
+          <div id="dynamicModules"></div>
+
+          <div class="step-actions">
+            <button type="button" class="btn-secondary" data-back="2">Voltar</button>
+            <button type="button" id="btnToStep4" class="btn-primary">Revisar briefing</button>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             ETAPA 04: REVISÃO CONSOLIDADA, DOCUMENTO E ENVIO
+             ================================================================= -->
+        <section id="step4" hidden>
+          <div class="step-header no-print">
+            <div class="step-index">Etapa 04 / 04</div>
+            <div>
+              <h2 class="step-title">Revisão e envio</h2>
+              <p class="step-lead">
+                Confira o documento consolidado abaixo. Caso deseje ajustar alguma resposta, volte diretamente pela navegação superior.
+              </p>
+            </div>
+          </div>
+
+          <!-- Campo opcional discreto de investimento -->
+          <div class="form-section-grid no-print" style="padding-top: 0; margin-bottom: 36px;">
+            <div class="section-meta-label">Opcional</div>
+            <div class="fields-stack">
+              <div class="field-group">
+                <span class="field-label">Faixa de investimento prevista</span>
+                <div id="optBudget" class="options-grid"></div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="extraNotes">Observações adicionais para a reunião</label>
+                <textarea class="textarea-box" id="extraNotes" placeholder="Links de pastas de referência, contexto adicional ou observações gerais"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pré-visualização do documento consolidado (usado também no @media print) -->
+          <article id="docPreview" class="doc-preview"></article>
+
+          <div class="step-actions no-print" style="border-top: none; margin-top: 24px; padding-top: 0;">
+            <button type="button" class="btn-secondary" data-back="3">Voltar para detalhes</button>
+            <span></span>
+          </div>
+        </section>
+
+      </form>
+    </div>
+
+    <!-- =====================================================================
+         FAIXA ESCURA DE ENVIO E EXPORTAÇÃO (VISÍVEL APENAS NA ETAPA 04)
+         ===================================================================== -->
+    <section id="darkSubmitBand" class="dark-submit-band no-print" hidden>
+      <div class="container">
+        <div class="dark-submit-inner">
+          <div>
+            <span class="dark-kicker">Envio oficial · BADESIGN</span>
+            <h2 class="dark-title">Finalizar e enviar briefing</h2>
+            <p class="dark-desc">
+              O documento consolidado será enviado diretamente para <strong>badesign.g@gmail.com</strong> e uma cópia em <strong>DOCX e PDF</strong> será enviada para o e-mail informado no formulário.
+            </p>
+          </div>
+          <button type="button" id="btnSubmitBriefing" class="btn-submit-light">Enviar briefing</button>
+        </div>
+
+        <div id="submitStatusBox" class="submit-status" hidden aria-live="polite"></div>
+
+        <div class="dark-tools-row">
+          <button type="button" id="btnDownloadDoc" class="btn-dark-outline">Baixar .DOC</button>
+          <button type="button" id="btnPrintPdf" class="btn-dark-outline">Salvar PDF</button>
+          <button type="button" id="btnCopyText" class="btn-dark-outline">Copiar texto</button>
+          <a id="btnWhatsApp" href="https://wa.me/5531993436579" target="_blank" rel="noopener noreferrer" class="btn-dark-outline">Avisar no WhatsApp</a>
+        </div>
+
+        <p class="lgpd-note">
+          Privacidade (LGPD): os dados informados neste formulário são confidenciais e utilizados exclusivamente pela BADESIGN para atendimento, elaboração de proposta e execução do projeto.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       RODAPÉ INSTITUCIONAL
+       ======================================================================= -->
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <span>BADESIGN · © 2026</span>
+      <div class="footer-links">
+        <a href="mailto:badesign.g@gmail.com">badesign.g@gmail.com</a>
+        <a href="tel:+5531993436579">(31) 99343-6579</a>
+        <a href="https://www.linkedin.com/in/b%C3%A1rbara-veloso24/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lógica da aplicação separada -->
+  <script src="script.js"></script>
+</body>
+</html>
